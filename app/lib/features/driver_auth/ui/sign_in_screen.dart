@@ -51,7 +51,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             Text(
               phone == null
                   ? 'Enter the phone number registered with your driver account.'
-                  : 'Enter the 6-digit code sent to $phone.',
+                  : 'Enter the 6-digit code printed in the backend server log for $phone.',
               style: theme.textTheme.bodyLarge,
             ),
             const SizedBox(height: 20),
