@@ -80,6 +80,19 @@ export class BookingRepository {
     return row ? toBooking(row) : null;
   }
 
+  /** A driver's own trips: open ones first by pickup time, then the latest completed. */
+  findByDriver(driverId: number): Booking[] {
+    return this.db
+      .prepare<[number], BookingRow>(
+        `SELECT * FROM bookings WHERE driver_id = ?
+         ORDER BY status = 'completed',
+                  CASE WHEN status != 'completed' THEN pickup_at END,
+                  id DESC`,
+      )
+      .all(driverId)
+      .map(toBooking);
+  }
+
   /** The booking that has waited longest for a driver. */
   findOldestWaiting(): Booking | null {
     const row = this.db
@@ -95,6 +108,26 @@ export class BookingRepository {
       .prepare(`UPDATE bookings SET driver_id = ?, status = 'driver_assigned' WHERE id = ?`)
       .run(driverId, bookingId);
     this.addHistory(bookingId, 'driver_assigned');
+  }
+
+  updateStatus(bookingId: number, status: BookingStatus): void {
+    this.db.prepare('UPDATE bookings SET status = ? WHERE id = ?').run(status, bookingId);
+    this.addHistory(bookingId, status);
+  }
+
+  addLocation(
+    bookingId: number,
+    driverId: number,
+    position: Pick<LocationPoint, 'latitude' | 'longitude'>,
+  ): LocationPoint {
+    const point = { ...position, recordedAt: new Date().toISOString() };
+    this.db
+      .prepare(
+        `INSERT INTO location_points (booking_id, driver_id, latitude, longitude, recorded_at)
+         VALUES (?, ?, ?, ?, ?)`,
+      )
+      .run(bookingId, driverId, point.latitude, point.longitude, point.recordedAt);
+    return point;
   }
 
   statusHistory(bookingId: number): StatusChange[] {
