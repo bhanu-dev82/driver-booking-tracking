@@ -3,6 +3,9 @@ import 'package:go_router/go_router.dart';
 
 import '../features/booking/ui/booking_confirmed_screen.dart';
 import '../features/booking/ui/booking_screen.dart';
+import '../features/driver_auth/ui/driver_gate.dart';
+import '../features/driver_trips/ui/trip_screen.dart';
+import '../features/driver_trips/ui/trips_screen.dart';
 import '../features/home/start_screen.dart';
 import '../features/tracking/data/tracked_booking.dart';
 import '../features/tracking/ui/enter_token_screen.dart';
@@ -25,6 +28,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/track/:token',
         builder: (_, state) =>
             TrackingScreen(token: state.pathParameters['token']!),
+      ),
+      // Every driver screen sits behind the gate, which shows sign-in when needed.
+      ShellRoute(
+        builder: (_, _, child) => DriverGate(child: child),
+        routes: [
+          GoRoute(path: '/driver', builder: (_, _) => const TripsScreen()),
+          GoRoute(
+            path: '/driver/trips/:id',
+            builder: (_, state) =>
+                TripScreen(tripId: int.parse(state.pathParameters['id']!)),
+          ),
+        ],
       ),
     ],
   );
