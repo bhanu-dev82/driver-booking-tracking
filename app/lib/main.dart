@@ -1,15 +1,19 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() => runApp(const DriverBookingApp());
+import 'app/app.dart';
+import 'core/config/preferences.dart';
 
-class DriverBookingApp extends StatelessWidget {
-  const DriverBookingApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Driver Booking',
-      home: Scaffold(body: Center(child: Text('Driver Booking'))),
-    );
-  }
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final preferences = await SharedPreferences.getInstance();
+  runApp(
+    ProviderScope(
+      // Errors are shown with a "Try again" button instead of retried silently.
+      retry: (_, _) => null,
+      overrides: [preferencesProvider.overrideWithValue(preferences)],
+      child: const DriverBookingApp(),
+    ),
+  );
 }
