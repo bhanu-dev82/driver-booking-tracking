@@ -1,0 +1,11 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - backend-data:/data
+    init: true
+
+volumes:
+  backend-data:
