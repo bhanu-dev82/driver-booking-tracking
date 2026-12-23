@@ -77,9 +77,3 @@ cd app && flutter test
 ```
 
 `./scripts/check.sh` runs lint, type checks and tests for both.
-
-## Done / Not done
-
-- Done: the guest booking and live tracking flow, backend driver assignment, driver OTP sign-in, My Trips, status updates, live location sharing and Google Maps navigation.
-- Done: SQLite migrations, seed script with 3 drivers, backend and Flutter tests, Docker Compose setup.
-- Not done: organizer view, SOS button, offline location queue, WebSocket/SSE updates and a hosted backend (all optional extras).
