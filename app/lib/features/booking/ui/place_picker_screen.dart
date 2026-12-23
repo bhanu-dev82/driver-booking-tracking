@@ -46,6 +46,9 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
   List<Place>? _results;
   bool _busy = false;
 
+  /// Goes up whenever the guest does something, to spot a GPS answer that came too late.
+  int _actions = 0;
+
   @override
   void initState() {
     super.initState();
@@ -66,6 +69,7 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
 
   void _onMapMoved(MapCamera camera, bool hasGesture) {
     if (!hasGesture) return;
+    _actions++;
     setState(() {
       _center = camera.center;
       _place = null;
@@ -106,6 +110,7 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
   Future<void> _search() async {
     final query = _query.text.trim();
     if (query.isEmpty) return;
+    _actions++;
     FocusScope.of(context).unfocus();
     setState(() => _busy = true);
     try {
@@ -122,6 +127,7 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
 
   Future<void> _goToMyLocation() async {
     final location = ref.read(locationServiceProvider);
+    final action = ++_actions;
     setState(() => _busy = true);
     try {
       final access = await location.requestAccess();
@@ -130,9 +136,12 @@ class _PlacePickerScreenState extends ConsumerState<PlacePickerScreen> {
         return;
       }
       final position = await location.currentPosition();
-      if (mounted) _moveTo(position);
+      // Finding the position can take seconds. Never replace a newer choice with it.
+      if (mounted && action == _actions) _moveTo(position);
     } on Exception {
-      if (mounted) _show('Your location could not be found.');
+      if (mounted && action == _actions) {
+        _show('Your location could not be found.');
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
