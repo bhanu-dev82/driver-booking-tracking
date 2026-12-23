@@ -9,6 +9,8 @@ A guest books a driver, the driver runs the trip while sharing live location, an
 
 All data comes from the backend and its database. There is no mock data in the app.
 
+The [v1.0.0 release](https://github.com/bhanu-dev82/flutter_assignment/releases/tag/v1.0.0) has the Android APK and a demo video with guest and driver side by side.
+
 ## 1. Run the backend
 
 You need [Node.js 22](https://nodejs.org) or newer. SQLite is built in, so there is no database server to install.
