@@ -45,6 +45,13 @@ class StartScreen extends ConsumerWidget {
               subtitle: 'Use your tracking token',
               onTap: () => context.push('/track'),
             ),
+            const SizedBox(height: 12),
+            _RoleCard(
+              icon: Icons.drive_eta_outlined,
+              title: "I'm a driver",
+              subtitle: 'See and run my trips',
+              onTap: () => context.push('/driver'),
+            ),
             const SizedBox(height: 32),
             TextButton.icon(
               onPressed: () => showDialog<void>(
