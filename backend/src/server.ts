@@ -12,7 +12,10 @@ if (driverCount === 0) {
   console.warn('There are no drivers yet. Run "npm run seed" to add the demo accounts.');
 }
 
-const server = createApp({ db, config }).listen(config.port, (error?: Error) => {
+// Stands in for an SMS provider, as the assignment allows.
+const sendOtp = (phone: string, code: string) => console.log(`[OTP] ${phone} -> ${code}`);
+
+const server = createApp({ db, config, sendOtp }).listen(config.port, (error?: Error) => {
   if (error) throw error;
   console.log(`API listening on http://localhost:${config.port}`);
 });
