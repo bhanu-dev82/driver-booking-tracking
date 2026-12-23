@@ -2,7 +2,7 @@
 
 A small full-stack driver booking app. A guest books a driver from the Flutter app, the backend assigns an available driver, the driver signs in with an OTP, updates the trip status and shares live location, and the guest follows the driver on a map. The backend is Node.js + Express + SQLite, the app is Flutter with Riverpod, and all data lives in the backend database.
 
-The Android APK (`driver-booking.apk`) and a 2:39 demo video (`demo-video.mp4`) are on the [v1.0.0 release](https://github.com/bhanu-dev82/flutter_assignment/releases/tag/v1.0.0).
+The Android APK (`driver-booking.apk`) and a 2:39 demo video (`demo-video.mp4`) are on the [v1.0.0 release](https://github.com/bhanu-dev82/driver-booking-tracking/releases/tag/v1.0.0).
 
 ## Backend
 
