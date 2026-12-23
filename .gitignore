@@ -1,0 +1,19 @@
+# Personal study notes, kept out of the repository
+cache.md
+
+# Secrets and local config
+.env
+*.jks
+*.keystore
+key.properties
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Build output
+*.apk
+*.aab
+*.log
